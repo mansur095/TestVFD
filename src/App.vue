@@ -2,11 +2,10 @@
   <div class="container">
     <!-- Заголовок и кнопка добавления -->
     <div class="header">
-      <h1 class="title">Учетные записи</h1>
-      <button class="add-button" @click="store.addAccount()">
-        <span>+</span>
-        Добавить
-      </button>
+      <div class="title-section">
+        <h1 class="title">Учетные записи</h1>
+        <button class="add-button" @click="store.addAccount()">+</button>
+      </div>
     </div>
 
     <!-- Подсказка -->
@@ -38,7 +37,7 @@
 
     <!-- Сообщение при отсутствии записей -->
     <div v-else class="empty-state">
-      <p>Нет учетных записей. Нажмите "Добавить" для создания первой записи.</p>
+      <p>Нет учетных записей. Нажмите "+" для создания первой записи.</p>
     </div>
   </div>
 </template>

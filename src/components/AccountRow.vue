@@ -22,7 +22,7 @@
         <option value="LDAP">LDAP</option>
       </select>
     </td>
-    <td>
+    <td :colspan="formData.recordType === 'LDAP' ? 2 : 1">
       <input
         v-model="formData.login"
         type="text"
@@ -55,7 +55,6 @@
       </div>
       <div v-if="errors.password" class="error-message">{{ errors.password }}</div>
     </td>
-    <td v-else></td>
     <td>
       <button
         type="button"

@@ -27,16 +27,20 @@ body {
 }
 
 .header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   margin-bottom: 20px;
+}
+
+.title-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .title {
   font-size: 24px;
   font-weight: 600;
   color: #333;
+  margin: 0;
 }
 
 .add-button {
@@ -44,13 +48,16 @@ body {
   color: white;
   border: none;
   border-radius: 6px;
-  padding: 10px 16px;
-  font-size: 16px;
+  padding: 8px 12px;
+  font-size: 18px;
+  font-weight: bold;
   cursor: pointer;
+  transition: background-color 0.2s;
+  min-width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  transition: background-color 0.2s;
+  justify-content: center;
 }
 
 .add-button:hover {
@@ -59,14 +66,13 @@ body {
 
 .hint {
   background: #e3f2fd;
-  border: 1px solid #bbdefb;
   border-radius: 6px;
   padding: 12px 16px;
   margin-bottom: 20px;
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #1976d2;
+  color: #111;
 }
 
 .hint-icon {
@@ -80,7 +86,7 @@ body {
 }
 
 .accounts-table th {
-  background: #f8f9fa;
+  background: #ffffff;
   padding: 12px;
   text-align: left;
   font-weight: 600;
@@ -134,7 +140,7 @@ body {
 }
 
 .delete-button {
-  background: #dc3545;
+  background: #e2e2e2;
   color: white;
   border: none;
   border-radius: 4px;
@@ -144,7 +150,7 @@ body {
 }
 
 .delete-button:hover {
-  background: #c82333;
+  background: #c2c2c2;
 }
 
 .error-message {

@@ -20,6 +20,7 @@ export interface AccountFormData {
 }
 
 export interface ValidationErrors {
+  labels?: string
   login?: string
   password?: string
 } 

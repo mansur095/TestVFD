@@ -4,7 +4,7 @@ import type { Account, Label } from '../types'
 
 export const useAccountsStore = defineStore('accounts', () => {
   const accounts = ref<Account[]>([])
-  const errors = ref<Record<string, { login?: string; password?: string }>>({})
+  const errors = ref<Record<string, { labels?: string; login?: string; password?: string }>>({})
 
   // Загрузка данных из localStorage при инициализации
   const loadAccounts = () => {
@@ -30,8 +30,13 @@ export const useAccountsStore = defineStore('accounts', () => {
   }
 
   // Валидация учетной записи
-  const validateAccount = (account: Account): { login?: string; password?: string } => {
-    const errors: { login?: string; password?: string } = {}
+  const validateAccount = (account: Account, labelsString: string): { labels?: string; login?: string; password?: string } => {
+    const errors: { labels?: string; login?: string; password?: string } = {}
+
+    // Валидация меток
+    if (labelsString.length > 50) {
+      errors.labels = 'Метки не могут быть длиннее 50 символов'
+    }
 
     if (!account.login.trim()) {
       errors.login = 'Логин обязателен для заполнения'
@@ -82,7 +87,7 @@ export const useAccountsStore = defineStore('accounts', () => {
     }
 
     // Валидация
-    const validationErrors = validateAccount(account)
+    const validationErrors = validateAccount(account, formData.labels)
     errors.value[id] = validationErrors
 
     // Если нет ошибок, обновляем запись
@@ -100,7 +105,7 @@ export const useAccountsStore = defineStore('accounts', () => {
   }
 
   // Получение ошибок для конкретной записи
-  const getAccountErrors = (id: string) => {
+  const getAccountErrors = (id: string): { labels?: string; login?: string; password?: string } => {
     return errors.value[id] || {}
   }
 
